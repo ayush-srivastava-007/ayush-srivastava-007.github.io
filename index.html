@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayush Srivastava</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ayush Srivastava — MERN stack and backend JavaScript engineer in Ahmedabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a POS counter. Hero = a thermal printer issuing a receipt of results; work = shift log;
+   skills = a menu card; projects = kitchen order tickets on a rail; contact = settle the bill. */
+:root {
+  --bg: #e8ecf1;
+  --surface: #f5f7fa;
+  --ink: #111726;
+  --muted: #566074;
+  --line: #c7cfdb;
+  --accent: #2c46f5;
+  --accent-ink: #ffffff;
+  --accent-soft: #dde2ff;
+  --live: #14a364;
+  --housing: #1a2030;
+  --housing-hi: #2b3348;
+  /* Paper is a physical object: it stays paper in both themes */
+  --paper: #fbfaf6;
+  --paper-ink: #1c1c1c;
+  --paper-muted: #6e6e6e;
+  --stamp: #d3245f;
+
+  --f-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --wrap: 1160px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b101b; --surface: #131a29; --ink: #e9edf5; --muted: #98a2b8; --line: #252f45;
+    --accent: #7d8dff; --accent-ink: #0b101b; --accent-soft: #1d2550; --live: #3ddc8f;
+    --housing: #05070c; --housing-hi: #1a2133; --paper: #efeee7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b101b; --surface: #131a29; --ink: #e9edf5; --muted: #98a2b8; --line: #252f45;
+  --accent: #7d8dff; --accent-ink: #0b101b; --accent-soft: #1d2550; --live: #3ddc8f;
+  --housing: #05070c; --housing-hi: #1a2133; --paper: #efeee7;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.02; letter-spacing: -0.02em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
+.mark {
+  font-family: var(--f-mono); font-weight: 600; font-size: 0.85rem; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+.mark b {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
+  background: var(--ink); color: var(--bg); font-family: var(--f-display); font-size: 0.95rem; font-weight: 800;
+}
+.nav ul { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav a.link {
+  font-size: 0.88rem; text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 6px; white-space: nowrap;
+}
+.nav a.link:hover { color: var(--ink); background: var(--surface); }
+.nav a.link.cta { color: var(--accent-ink); background: var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 80px); align-items: start; padding-block: clamp(40px, 7vw, 88px) clamp(48px, 7vw, 96px);
+}
+.status {
+  display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 0.8rem;
+  padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 var(--live); animation: pulse 2s infinite; flex: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); } 80%, 100% { box-shadow: 0 0 0 8px transparent; } }
+.hero h1 {
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem); font-weight: 800; margin-top: 28px;
+  font-variation-settings: "opsz" 96;
+}
+.hero h1 .hl { color: var(--accent); }
+.hero h1 .strike { position: relative; white-space: nowrap; }
+.hero h1 .strike::after {
+  content: ""; position: absolute; left: -2%; right: -2%; bottom: 0.08em; height: 0.12em;
+  background: var(--accent); border-radius: 2px; transform-origin: left; animation: draw 0.9s 0.4s both cubic-bezier(.6,.1,.2,1);
+}
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lede { margin-top: 28px; font-size: 1.12rem; color: var(--muted); max-width: 56ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn {
+  font: 600 0.95rem var(--f-body); display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: 10px; border: 1px solid var(--ink); cursor: pointer; text-decoration: none;
+  background: var(--ink); color: var(--bg); transition: transform .15s ease, background .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 40px; font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); }
+.facts span::before { content: "// "; color: var(--accent); }
+
+/* Printer + receipt */
+.printer { position: relative; max-width: 380px; width: 100%; justify-self: end; margin-top: 8px; }
+.housing {
+  position: relative; z-index: 2; height: 74px; border-radius: 18px 18px 10px 10px;
+  background: linear-gradient(180deg, var(--housing-hi), var(--housing));
+  box-shadow: 0 18px 30px -18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
+}
+.housing .brand { font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: .18em; color: #8c97b3; }
+.housing .led { display: flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 0.66rem; color: #8c97b3; }
+.housing .led i { width: 7px; height: 7px; border-radius: 50%; background: #3ddc8f; box-shadow: 0 0 8px #3ddc8f; }
+.slot {
+  position: absolute; left: 14px; right: 14px; bottom: -4px; height: 10px; border-radius: 5px;
+  background: #000; z-index: 3;
+}
+.feed { position: relative; overflow: hidden; margin: 0 26px; padding-bottom: 18px; }
+.receipt {
+  position: relative; background: var(--paper); color: var(--paper-ink);
+  font-family: var(--f-mono); font-size: 0.78rem; line-height: 1.55;
+  padding: 26px 22px 14px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 24px 40px -24px rgba(10,20,40,.45);
+  animation: print 2.8s steps(28, end) both;
+}
+.receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 12px repeat-x,
+    linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0 / 12px 12px repeat-x;
+}
+@keyframes print { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+.receipt.reprint { animation: none; }
+.r-center { text-align: center; }
+.r-title { font-weight: 600; font-size: 0.95rem; letter-spacing: .08em; }
+.r-sub { color: var(--paper-muted); }
+.r-rule { border: 0; border-top: 1px dashed #b9b6ab; margin: 10px 0; }
+.r-row { display: flex; justify-content: space-between; gap: 12px; }
+.r-row > span:last-child { text-align: right; white-space: nowrap; }
+.r-head { color: var(--paper-muted); font-size: 0.7rem; letter-spacing: .1em; }
+.r-items { font-variant-numeric: tabular-nums; }
+.r-total { font-weight: 600; font-size: 0.95rem; }
+.barcode { display: block; width: 100%; height: 46px; margin: 12px 0 4px; }
+.r-thanks { text-align: center; color: var(--paper-muted); font-size: 0.72rem; }
+.reprint-btn {
+  position: absolute; right: 26px; top: 92px; z-index: 4;
+  font: 500 0.7rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  padding: 5px 9px; border-radius: 6px; cursor: pointer; transform: translateX(calc(100% + 8px));
+}
+.reprint-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ---------- Sections ---------- */
+section.block { padding-block: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
+.sec-head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 800; margin-top: 12px; }
+.sec-head p { color: var(--muted); max-width: 52ch; }
+
+/* Shift log */
+.shifts { display: grid; gap: 0; }
+.shift {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px 48px;
+  padding-block: 36px; border-top: 1px dashed var(--line);
+}
+.shift:first-child { border-top: 0; padding-top: 0; }
+.clock { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); display: grid; gap: 6px; align-content: start; }
+.clock .in { color: var(--ink); font-weight: 600; }
+.clock .badge {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+  font-size: 0.72rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink);
+}
+.clock .badge.off { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.shift h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; }
+.shift .at { margin-top: 6px; color: var(--muted); }
+.shift .at b { color: var(--accent); font-weight: 600; }
+.shift ul { margin-top: 20px; display: grid; gap: 12px; max-width: 70ch; }
+.shift li { position: relative; padding-left: 26px; }
+.shift li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-family: var(--f-mono); }
+.shift li strong { font-weight: 600; background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.tags span { font-family: var(--f-mono); font-size: 0.74rem; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
+
+/* Menu */
+.menu {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+  padding: clamp(24px, 4vw, 48px);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 72px);
+  position: relative;
+}
+.menu::before {
+  content: ""; position: absolute; inset: 8px; border: 1px solid var(--line); pointer-events: none; border-radius: 2px;
+}
+.menu-top { grid-column: 1 / -1; text-align: center; display: grid; gap: 6px; }
+.menu-top h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; }
+.menu-top p { font-family: var(--f-mono); font-size: 0.78rem; color: var(--muted); }
+.course h4 {
+  margin: 0 0 14px; font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent); display: flex; justify-content: space-between; gap: 12px;
+}
+.course h4 small { color: var(--muted); letter-spacing: .06em; font-weight: 400; }
+.course li { display: flex; align-items: baseline; gap: 10px; padding-block: 5px; }
+.course li > span { font-weight: 600; white-space: nowrap; }
+.course li > i { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+.course li > em { font-style: normal; font-family: var(--f-mono); font-size: 0.76rem; color: var(--muted); text-align: right; min-width: 0; }
+
+/* Ticket rail */
+.rail-wrap { position: relative; padding-top: 22px; }
+.rail {
+  position: absolute; left: 0; right: 0; top: 0; height: 14px; border-radius: 7px;
+  background: linear-gradient(180deg, #d8dde6, #8f98a8 55%, #6b7384);
+  box-shadow: 0 6px 12px -6px rgba(0,0,0,.35);
+}
+.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 36px); align-items: start; }
+.ticket {
+  position: relative; background: var(--paper); color: var(--paper-ink);
+  font-family: var(--f-mono); font-size: 0.8rem; line-height: 1.55;
+  padding: 30px 20px 22px; margin-top: -8px;
+  transform-origin: top center; transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .3s;
+  box-shadow: 0 22px 30px -22px rgba(10,20,40,.55);
+}
+.ticket:nth-child(1) { transform: rotate(-1.6deg); }
+.ticket:nth-child(2) { transform: rotate(1.2deg); margin-top: 4px; }
+.ticket:nth-child(3) { transform: rotate(-0.8deg); }
+.ticket:hover, .ticket:focus-within { transform: rotate(0) translateY(6px); box-shadow: 0 30px 40px -24px rgba(10,20,40,.6); }
+.ticket::before {
+  content: ""; position: absolute; top: -10px; left: 50%; width: 46px; height: 22px; transform: translateX(-50%);
+  border-radius: 4px; background: linear-gradient(180deg, #bfc6d2, #7b8495); box-shadow: 0 2px 3px rgba(0,0,0,.25);
+}
+.ticket::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 10px 10px repeat-x,
+    linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 0 0 / 10px 10px repeat-x;
+}
+.t-top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.7rem; letter-spacing: .1em; color: var(--paper-muted); text-transform: uppercase; }
+.ticket h3 { font-family: var(--f-display); font-size: 1.45rem; font-weight: 800; margin-top: 14px; letter-spacing: -0.01em; color: var(--paper-ink); }
+.ticket .t-kind { color: var(--paper-muted); margin-top: 4px; }
+.t-items { display: grid; gap: 6px; }
+.t-items li { display: grid; grid-template-columns: 28px minmax(0, 1fr); }
+.t-items li b { font-weight: 600; }
+.t-stack { color: var(--paper-muted); font-size: 0.74rem; }
+.t-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; }
+.stamp {
+  font-family: var(--f-mono); font-weight: 600; font-size: 0.72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--stamp); border: 2px solid var(--stamp); padding: 3px 8px; border-radius: 4px; transform: rotate(-6deg);
+  opacity: .85; white-space: nowrap;
+}
+.t-note { font-size: 0.72rem; color: var(--paper-muted); }
+
+/* Education + off the clock */
+.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); }
+.edu { display: grid; gap: 0; }
+.edu-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding-block: 20px; border-top: 1px solid var(--line); }
+.edu-row:first-child { border-top: 0; padding-top: 0; }
+.edu-row h3 { font-size: 1.3rem; font-weight: 700; }
+.edu-row .where { color: var(--muted); grid-column: 1; }
+.edu-row .score { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; grid-row: 1 / span 2; grid-column: 2; align-self: start; }
+.edu-row .score small { display: block; color: var(--muted); font-size: 0.74rem; }
+.edu-row .course-list { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+.offclock { display: grid; gap: 14px; align-content: start; }
+.club {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.club svg { width: 44px; height: 44px; }
+.club b { display: block; font-family: var(--f-display); font-size: 1.1rem; letter-spacing: .02em; }
+.club span { color: var(--muted); font-size: 0.9rem; }
+.langs { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+/* Contact */
+.settle { background: var(--accent); color: var(--accent-ink); }
+.settle .wrap { padding-block: clamp(56px, 8vw, 104px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 80px); align-items: end; }
+.settle .eyebrow { color: inherit; opacity: .75; }
+.settle h2 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); font-weight: 800; margin-top: 14px; }
+.settle p.sub { margin-top: 20px; max-width: 46ch; opacity: .85; font-size: 1.05rem; }
+.bill { display: grid; gap: 0; font-family: var(--f-mono); }
+.bill-row {
+  display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  padding-block: 14px; border-top: 1px dashed color-mix(in srgb, var(--accent-ink) 40%, transparent);
+}
+.bill-row:last-child { border-bottom: 1px dashed color-mix(in srgb, var(--accent-ink) 40%, transparent); }
+.bill-row .k { font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.bill-row .v { font-size: 0.95rem; overflow-wrap: anywhere; user-select: all; }
+.bill-row a.v { text-decoration: none; border-bottom: 1px solid currentColor; justify-self: start; user-select: auto; }
+.copy {
+  font: 500 0.72rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 6px; padding: 5px 10px; min-width: 70px;
+}
+.copy:hover { background: var(--accent-ink); color: var(--accent); }
+
+footer { padding-block: 28px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: var(--f-mono); font-size: 0.76rem; color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .printer { justify-self: center; }
+  .tickets { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; gap: 40px; }
+  .rail { display: none; }
+  .ticket:nth-child(n) { margin-top: 0; }
+  .split, .settle .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .sec-head { grid-template-columns: minmax(0, 1fr); }
+  .shift { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .clock { grid-auto-flow: column; justify-content: start; align-items: center; gap: 14px; }
+  .clock .badge { margin-top: 0; }
+  .menu { grid-template-columns: minmax(0, 1fr); }
+  .nav .mark span { display: none; }
+  .reprint-btn { transform: none; top: auto; bottom: -28px; right: 26px; }
+  .printer { margin-bottom: 24px; }
+}
+@media (max-width: 440px) {
+  .course li { flex-wrap: wrap; gap: 0 10px; }
+  .course li > i { display: none; }
+  .course li > em { flex-basis: 100%; text-align: left; }
+  .bill-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .bill-row .k { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="wrap">
+    <a class="mark" href="#top"><b>AS</b><span>ayush.srivastava</span></a>
+    <ul>
+      <li><a class="link" href="#work">Work</a></li>
+      <li><a class="link" href="#stack">Stack</a></li>
+      <li><a class="link" href="#projects">Projects</a></li>
+      <li><a class="link" href="#education">Education</a></li>
+      <li><a class="link cta" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="status"><span class="dot" aria-hidden="true"></span>Software Engineer at Petpooja · Ahmedabad</span>
+      <h1>I write the code between the tap and the <span class="hl strike">receipt</span>.</h1>
+      <p class="lede">
+        MERN stack engineer with <strong>2+ years</strong> on Node.js, Express, React and PostgreSQL.
+        Right now I build billing for <strong>Petpooja Retail</strong>, a desktop POS on Tauri.
+        Before that I spent two years at Rapidops making APIs <strong>30% faster</strong> for <strong>50K+ users</strong>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Get in touch
+        </a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/ayush-007" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4V9.5Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <div class="facts">
+        <span>Node.js · Express · React</span>
+        <span>PostgreSQL · Redis · Kafka</span>
+        <span>Docker · Jest · GitHub Actions</span>
+      </div>
+    </div>
+
+    <div class="printer" aria-label="Receipt summarising Ayush's results">
+      <div class="housing">
+        <span class="brand">TM-2002 THERMAL</span>
+        <span class="led"><i></i>ONLINE</span>
+        <span class="slot"></span>
+      </div>
+      <button class="reprint-btn" id="reprint" type="button">Reprint</button>
+      <div class="feed">
+        <div class="receipt" id="receipt">
+          <div class="r-center">
+            <div class="r-title">AYUSH SRIVASTAVA</div>
+            <div class="r-sub">Backend &amp; Full-Stack JS</div>
+            <div class="r-sub">Ahmedabad, India</div>
+          </div>
+          <hr class="r-rule">
+          <div class="r-row"><span>BILL NO</span><span>AS-2002</span></div>
+          <div class="r-row"><span>DATE</span><span id="r-date">18 NOV 2026</span></div>
+          <div class="r-row"><span>CASHIER</span><span>node@express</span></div>
+          <hr class="r-rule">
+          <div class="r-row r-head"><span>ITEM</span><span>RESULT</span></div>
+          <div class="r-items">
+            <div class="r-row"><span>API latency</span><span>−30%</span></div>
+            <div class="r-row"><span>Release cycle time</span><span>−40%</span></div>
+            <div class="r-row"><span>Active users served</span><span>50K+</span></div>
+            <div class="r-row"><span>Uptime held</span><span>99.9%</span></div>
+            <div class="r-row"><span>Jest-tested endpoints</span><span>✓</span></div>
+          </div>
+          <hr class="r-rule">
+          <div class="r-row"><span>SUBTOTAL</span><span>2+ yrs</span></div>
+          <div class="r-row"><span>GST (Great Software Tax)</span><span>0.00</span></div>
+          <div class="r-row r-total"><span>TOTAL</span><span>HIRE-READY</span></div>
+          <hr class="r-rule">
+          <svg class="barcode" id="barcode" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="r-thanks">THANK YOU · PLEASE VISIT AGAIN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Shift log</div>
+          <h2>Where I've clocked in</h2>
+        </div>
+        <p>Two teams in Ahmedabad. One taught me to make APIs fast and boring to deploy. The other has me shipping billing that retail staff use all day.</p>
+      </div>
+
+      <div class="shifts">
+        <article class="shift">
+          <div class="clock">
+            <span class="in">Nov 2025 → now</span>
+            <span>Ahmedabad, India</span>
+            <span class="badge"><span class="dot" aria-hidden="true"></span>On shift</span>
+          </div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="at">at <b>Petpooja</b> · Petpooja Retail, desktop POS</p>
+            <ul>
+              <li>Architect and ship <strong>billing workflow features</strong> for a cross-platform desktop POS built on <strong>Tauri</strong> (Rust + JavaScript).</li>
+              <li>Designed complex billing logic in JavaScript that improves end-to-end transaction efficiency and cuts manual steps for retail operators.</li>
+              <li>Build <strong>React</strong> UI components for the POS frontend from Figma specs, keeping the interface consistent and maintainable.</li>
+              <li>Optimize real-time data pipelines on local SQL/PostgreSQL storage so the app holds up during <strong>peak-hour, high-concurrency</strong> retail traffic.</li>
+            </ul>
+            <div class="tags"><span>Tauri</span><span>JavaScript</span><span>React</span><span>Figma</span><span>PostgreSQL</span></div>
+          </div>
+        </article>
+
+        <article class="shift">
+          <div class="clock">
+            <span class="in">Jan 2024 → Nov 2025</span>
+            <span>Ahmedabad, India</span>
+            <span class="badge off">Clocked out</span>
+          </div>
+          <div>
+            <h3>Junior Software Engineer</h3>
+            <p class="at">at <b>Rapidops Inc.</b> · Node.js microservices</p>
+            <ul>
+              <li>Cut average API latency by <strong>30%</strong> across Node.js, Express and PostgreSQL microservices with query tuning, indexing and Redis caching.</li>
+              <li>Designed and deployed RESTful APIs serving <strong>50K+ active users</strong> at <strong>99.9% uptime</strong>.</li>
+              <li>Brought <strong>release cycle time down 40%</strong> by streamlining CI/CD with GitHub Actions and Docker on Linux.</li>
+              <li>Wrote Jest unit and integration tests for core endpoints, reducing regression bugs before release.</li>
+              <li>Worked with frontend engineers on React and Next.js integrations, and contributed to event-driven communication between services with <strong>Apache Kafka</strong>.</li>
+            </ul>
+            <div class="tags"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Redis</span><span>Kafka</span><span>Docker</span><span>Jest</span><span>GitHub Actions</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Today's menu</div>
+          <h2>The stack, by course</h2>
+        </div>
+        <p>Everything I cook with, and where I've actually used it in production or in a shipped project.</p>
+      </div>
+
+      <div class="menu">
+        <div class="menu-top">
+          <h3>Ayush's Kitchen</h3>
+          <p>Served fresh since 2024 · Prices on request</p>
+        </div>
+
+        <div class="course">
+          <h4>Mains <small>backend</small></h4>
+          <ul>
+            <li><span>Node.js</span><i></i><em>Rapidops · Projects</em></li>
+            <li><span>Express.js</span><i></i><em>Rapidops · Projects</em></li>
+            <li><span>REST APIs</span><i></i><em>50K+ users</em></li>
+            <li><span>Microservices</span><i></i><em>Rapidops</em></li>
+            <li><span>PostgreSQL</span><i></i><em>Rapidops · Petpooja</em></li>
+            <li><span>Redis</span><i></i><em>Caching · sessions</em></li>
+            <li><span>Apache Kafka</span><i></i><em>Event-driven</em></li>
+            <li><span>Docker</span><i></i><em>CI/CD</em></li>
+            <li><span>MongoDB</span><i></i><em>Foundational</em></li>
+          </ul>
+        </div>
+
+        <div class="course">
+          <h4>Sides <small>frontend</small></h4>
+          <ul>
+            <li><span>React.js</span><i></i><em>Petpooja POS</em></li>
+            <li><span>Next.js</span><i></i><em>Rapid Page Builder</em></li>
+            <li><span>UI/UX Design</span><i></i><em>Component work</em></li>
+            <li><span>Figma</span><i></i><em>Specs to code</em></li>
+            <li><span>Photoshop</span><i></i><em>Design</em></li>
+          </ul>
+          <h4 style="margin-top:32px">Kitchen tools <small>testing &amp; ops</small></h4>
+          <ul>
+            <li><span>Jest</span><i></i><em>Unit · integration</em></li>
+            <li><span>GitHub Actions</span><i></i><em>−40% release time</em></li>
+            <li><span>Git &amp; GitHub</span><i></i><em>Daily</em></li>
+            <li><span>Linux</span><i></i><em>Deploy target</em></li>
+            <li><span>Tauri</span><i></i><em>Desktop POS</em></li>
+          </ul>
+        </div>
+
+        <div class="course">
+          <h4>House specials <small>languages</small></h4>
+          <ul>
+            <li><span>JavaScript</span><i></i><em>Primary</em></li>
+            <li><span>TypeScript</span><i></i><em>Rapid Page Builder</em></li>
+            <li><span>SQL</span><i></i><em>Query tuning</em></li>
+            <li><span>C++</span><i></i><em>DSA</em></li>
+            <li><span>HTML · CSS</span><i></i><em>Every UI</em></li>
+          </ul>
+        </div>
+
+        <div class="course">
+          <h4>Fundamentals <small>always included</small></h4>
+          <ul>
+            <li><span>OOP</span><i></i><em>API &amp; UI design</em></li>
+            <li><span>DBMS</span><i></i><em>Schema · indexing</em></li>
+            <li><span>Data Structures</span><i></i><em>B.Tech CSE</em></li>
+            <li><span>Operating Systems</span><i></i><em>B.Tech CSE</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Order tickets</div>
+          <h2>Things on the pass</h2>
+        </div>
+        <p>Two side projects that went out the door, and the one I'm cooking at work right now.</p>
+      </div>
+
+      <div class="rail-wrap">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="tickets">
+          <article class="ticket" tabindex="0">
+            <div class="t-top"><span>KOT #101</span><span>Full-stack</span></div>
+            <h3>Rapid Page Builder</h3>
+            <p class="t-kind">Blogging platform</p>
+            <hr class="r-rule">
+            <ul class="t-items">
+              <li><b>1×</b><span>JWT auth + full CRUD</span></li>
+              <li><b>1×</b><span>Scheduled auto-publish with push notifications</span></li>
+              <li><b>1×</b><span>RBAC on a modular REST API</span></li>
+              <li><b>1×</b><span>Redis-backed session cache</span></li>
+              <li><b>1×</b><span>Jest coverage on auth &amp; CRUD</span></li>
+            </ul>
+            <hr class="r-rule">
+            <p class="t-stack">Node.js · TypeScript · React · Next.js · PostgreSQL · Redis · Figma</p>
+            <hr class="r-rule">
+            <div class="t-foot"><span class="t-note">100+ active users</span><span class="stamp">Served</span></div>
+          </article>
+
+          <article class="ticket" tabindex="0">
+            <div class="t-top"><span>KOT #102</span><span>Backend</span></div>
+            <h3>Workflow Automation</h3>
+            <p class="t-kind">Trigger-and-action engine</p>
+            <hr class="r-rule">
+            <ul class="t-items">
+              <li><b>1×</b><span>User-defined workflows that trigger actions</span></li>
+              <li><b>1×</b><span>Transactional email action</span></li>
+              <li><b>1×</b><span>Webhook calls to external systems</span></li>
+              <li><b>1×</b><span>Pluggable action-handler architecture</span></li>
+            </ul>
+            <hr class="r-rule">
+            <p class="t-stack">Node.js · Express.js</p>
+            <hr class="r-rule">
+            <div class="t-foot"><span class="t-note">New steps drop in</span><span class="stamp">Served</span></div>
+          </article>
+
+          <article class="ticket" tabindex="0">
+            <div class="t-top"><span>KOT #103</span><span>Day job</span></div>
+            <h3>Petpooja Retail Billing</h3>
+            <p class="t-kind">Desktop POS</p>
+            <hr class="r-rule">
+            <ul class="t-items">
+              <li><b>1×</b><span>Billing workflows on Tauri</span></li>
+              <li><b>1×</b><span>Transaction logic in JavaScript</span></li>
+              <li><b>1×</b><span>React POS components from Figma</span></li>
+              <li><b>1×</b><span>Real-time pipelines on local SQL</span></li>
+            </ul>
+            <hr class="r-rule">
+            <p class="t-stack">Tauri (Rust + JS) · React · PostgreSQL</p>
+            <hr class="r-rule">
+            <div class="t-foot"><span class="t-note">Since Nov 2025</span><span class="stamp">Cooking</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Before the first shift</div>
+          <h2>Education &amp; off the clock</h2>
+        </div>
+        <p>A CS degree from Vidisha, and a lot of evenings spent behind a camera or on a stage.</p>
+      </div>
+
+      <div class="split">
+        <div class="edu">
+          <div class="edu-row">
+            <h3>B.Tech, Computer Science &amp; Engineering</h3>
+            <p class="where">Samrat Ashok Technological Institute, Vidisha · 2020–2024</p>
+            <p class="score">7.92<small>/ 10 CGPA</small></p>
+            <p class="course-list">Data Structures &amp; Algorithms · Database Management Systems · Web Development · Operating Systems</p>
+          </div>
+          <div class="edu-row">
+            <h3>Class XII, CBSE</h3>
+            <p class="where">Maharishi Vidya Mandir, Bhopal · 2020</p>
+            <p class="score">92.2%<small>senior secondary</small></p>
+          </div>
+          <div class="edu-row">
+            <h3>Class X, CBSE</h3>
+            <p class="where">Maharishi Vidya Mandir, Bhopal · 2018</p>
+            <p class="score">88.0%<small>secondary</small></p>
+          </div>
+        </div>
+
+        <div class="offclock">
+          <div class="eyebrow">Clubs</div>
+          <div class="club">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="13" width="32" height="22" rx="4"/><path d="M15 13l3-5h8l3 5"/><circle cx="22" cy="24" r="6"/><circle cx="22" cy="24" r="2.4" fill="currentColor" stroke="none"/></svg>
+            <div><b>MIRAGE</b><span>Official photography club</span></div>
+          </div>
+          <div class="club">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="10" width="28" height="26" rx="3"/><path d="M8 17h28M15 6v8M29 6v8"/><path d="m17 26 4 4 7-8"/></svg>
+            <div><b>FIAT</b><span>Event management club</span></div>
+          </div>
+          <div class="club">
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 9h17v12c0 5-3.8 9-8.5 9S8 26 8 21V9Z"/><path d="M19 15h17v12c0 5-3.8 9-8.5 9S19 32 19 27"/><path d="M12 16h2M19 16h2M13 23c1.5 1.5 4.5 1.5 6 0M24 21h2M31 21h2M25 31c1.5-1.5 4.5-1.5 6 0"/></svg>
+            <div><b>AAGHAZ</b><span>Drama society</span></div>
+          </div>
+          <p class="langs">Speaks Hindi (native) · English (professional)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="settle" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Settle the bill</div>
+      <h2>Have an API that needs to be faster?</h2>
+      <p class="sub">I'm happy to talk about backend roles, full-stack JavaScript work, or anything that runs on Node.js. Email gets the quickest reply.</p>
+    </div>
+    <div class="bill">
+      <div class="bill-row">
+        <span class="k">Email</span>
+        <span class="v" id="email">ayushshrivastava2002@gmail.com</span>
+        <button class="copy" type="button" data-copy="email">Copy</button>
+      </div>
+      <div class="bill-row">
+        <span class="k">Phone</span>
+        <span class="v" id="phone">+91 63861 74003</span>
+        <button class="copy" type="button" data-copy="phone">Copy</button>
+      </div>
+      <div class="bill-row">
+        <span class="k">LinkedIn</span>
+        <a class="v" href="https://www.linkedin.com/in/ayush-007" target="_blank" rel="noopener">in/ayush-007</a>
+        <span></span>
+      </div>
+      <div class="bill-row">
+        <span class="k">Based in</span>
+        <span class="v">Ahmedabad, India</span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Ayush Srivastava</span>
+    <span>Printed on thermal paper · No receipts were harmed</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Date on the receipt
+  try {
+    var d = new Date();
+    var m = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getMonth()];
+    document.getElementById("r-date").textContent = String(d.getDate()).padStart(2, "0") + " " + m + " " + d.getFullYear();
+    document.getElementById("yr").textContent = d.getFullYear();
+  } catch (e) {}
+
+  // Barcode derived from the name
+  var svg = document.getElementById("barcode");
+  var seed = "AYUSH-SRIVASTAVA-NODE-REACT";
+  var x = 0, out = "", i = 0;
+  while (x < 200) {
+    var c = seed.charCodeAt(i % seed.length) + i * 7;
+    var w = 1 + (c % 3);
+    var gap = 1 + ((c >> 2) % 3);
+    out += '<rect x="' + x + '" y="0" width="' + w + '" height="46" fill="#1c1c1c"/>';
+    x += w + gap; i++;
+  }
+  svg.innerHTML = out;
+
+  // Reprint the receipt
+  var r = document.getElementById("receipt");
+  document.getElementById("reprint").addEventListener("click", function () {
+    r.classList.add("reprint");
+    void r.offsetWidth;
+    r.classList.remove("reprint");
+  });
+
+  // Copy buttons
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.dataset.copy);
+      var text = el.textContent.trim();
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+      };
+      var fallback = function () {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+        btn.textContent = "Selected";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
